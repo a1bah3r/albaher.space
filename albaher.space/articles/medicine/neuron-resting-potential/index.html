@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why Your Neurons Sit at −70 mV | Syed Albaher</title>
+<meta name="description" content="How the Nernst equation, leaky potassium channels, and the sodium-potassium pump set a neuron's resting potential near -70 mV.">
+<meta name="theme-color" content="#ecc95e">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://albaher.space/articles/medicine/neuron-resting-potential/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Syed Albaher">
+<meta property="og:title" content="Why Your Neurons Sit at −70 mV | Syed Albaher">
+<meta property="og:description" content="How the Nernst equation, leaky potassium channels, and the sodium-potassium pump set a neuron's resting potential near -70 mV.">
+<meta property="og:url" content="https://albaher.space/articles/medicine/neuron-resting-potential/">
+<meta property="og:image" content="https://albaher.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Albaher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://albaher.space/og-image.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* theme: hash first (so file:// links stay synced), then saved preference */
+  (function () {
+    var dark = false;
+    var m = location.hash.match(/theme=(dark|light)/);
+    if (m) {
+      dark = m[1] === 'dark';
+      try { localStorage.setItem('theme', m[1]); } catch (e) {}
+    } else {
+      try { dark = localStorage.getItem('theme') === 'dark'; } catch (e) {}
+    }
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+</script>
+<!--
+  ARTICLE TEMPLATE: building blocks available in this file's CSS
+  - .meta ............ date · topic · read time (above the title)
+  - h1, .lede ........ title and one-line summary
+  - h2, h3 ........... section headings
+  - .eq .............. equation / formula block
+  - .takeaway ........ highlighted summary box
+  - figure + figcaption ... images, charts, graphs (wrap <img> or inline <svg>)
+  - pre > code ....... code listings (add .inline-code via <code> for inline)
+  - table ............ simple data tables
+  - blockquote ....... quotes
+  - .files ........... list of attached code / notes (links to files/…)
+
+  FOLDER LAYOUT (this article's own little world):
+    index.html   this page
+    assets/      images, graphs  -> <img src="assets/fig1.png">
+    files/       code, notes, PDFs -> <a href="files/model.py">
+-->
+<style>
+  :root {
+    --outer:#eae5d6; --paper:#fffefb; --accent:#c99612; --accent-soft:rgba(201,150,18,.11);
+    --text:#221f17; --dim:#686252; --link:#8c6600; --rule:#e2d9bf; --hover:#fbf3d6;
+    --edge:#d1c8ae; --linkhov:#b03c1e; --h2-tx:#735300;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+  :root[data-theme="dark"] {
+    --outer:#12110d; --paper:#1c1a14; --accent:#e5bd4b; --accent-soft:rgba(229,189,75,.12);
+    --text:#e8e3d5; --dim:#9f9782; --link:#ebd073; --rule:#3f3828; --hover:#2a2519;
+    --edge:#3f3828; --linkhov:#f28c5c; --h2-tx:#ebd073;
+  }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:var(--outer); color:var(--text); font-family:var(--serif);
+    font-size:18px; line-height:1.75;
+    transition:background .25s ease, color .25s ease;
+  }
+  a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { color:var(--linkhov); }
+
+  .sheet {
+    max-width:760px; margin:0 auto; min-height:100vh;
+    background:var(--paper);
+    border-left:1px solid var(--edge); border-right:1px solid var(--edge);
+    padding:36px 44px 56px;
+  }
+  .back {
+    display:inline-block; font-family:var(--mono); font-size:13px;
+    text-decoration:none; margin-bottom:34px;
+  }
+  .meta {
+    font-family:var(--mono); font-size:12px; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--dim); margin-bottom:12px;
+  }
+  h1 { font-weight:normal; font-size:38px; line-height:1.2; letter-spacing:.2px; margin-bottom:10px; }
+  .lede { color:var(--dim); font-style:italic; font-size:20px; line-height:1.5; margin-bottom:8px; padding-bottom:26px; border-bottom:1px solid var(--rule); }
+
+  article { margin-top:30px; }
+  h2 {
+    font-family:var(--mono); font-size:14px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--h2-tx); margin:38px 0 12px;
+  }
+  h3 { font-weight:normal; font-size:24px; margin:30px 0 10px; }
+  p { margin-bottom:18px; }
+  sub, sup { line-height:0; }
+  ul, ol { margin:0 0 18px 26px; }
+  li { margin-bottom:6px; }
+
+  .eq {
+    font-family:var(--mono); font-size:16px; line-height:1.6;
+    padding:14px 18px; margin:22px 0;
+    border-left:3px solid var(--accent); background:var(--accent-soft);
+    overflow-x:auto;
+  }
+  .takeaway {
+    margin:34px 0 0; padding:16px 20px;
+    border:1px solid var(--rule); border-radius:3px; background:var(--accent-soft);
+  }
+  blockquote {
+    margin:22px 0; padding:2px 0 2px 18px;
+    border-left:3px solid var(--rule); color:var(--dim); font-style:italic;
+  }
+
+  figure { margin:28px 0; }
+  figure img, figure svg { max-width:100%; height:auto; display:block; margin:0 auto; border-radius:3px; }
+  figcaption { font-family:var(--mono); font-size:13px; color:var(--dim); text-align:center; margin-top:10px; line-height:1.5; }
+
+  pre {
+    font-family:var(--mono); font-size:14px; line-height:1.55;
+    padding:16px 18px; margin:22px 0; overflow-x:auto;
+    background:var(--accent-soft); border:1px solid var(--rule); border-radius:3px;
+  }
+  code { font-family:var(--mono); font-size:.9em; background:var(--accent-soft); padding:1px 5px; border-radius:2px; }
+  pre code { background:none; padding:0; font-size:inherit; }
+
+  table { border-collapse:collapse; width:100%; margin:22px 0; font-size:16px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--rule); padding:8px 12px; text-align:left; }
+  th { font-family:var(--mono); font-size:13px; letter-spacing:1px; text-transform:uppercase; background:var(--accent-soft); font-weight:bold; }
+
+  .files { list-style:none; margin:0 0 18px; }
+  .files li { padding:8px 12px; border:1px solid var(--rule); border-radius:3px; margin-bottom:8px; font-family:var(--mono); font-size:14px; background:var(--accent-soft); }
+
+  .end {
+    margin-top:48px; padding-top:14px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12px; color:var(--dim);
+    display:flex; justify-content:space-between;
+  }
+
+  @media (max-width:640px) {
+    body { font-size:17px; }
+    .sheet { padding:24px 20px 44px; border:none; }
+    h1 { font-size:30px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <a class="back" id="back" href="../../../medicine.html">&larr; Medicine</a>
+
+  <div class="meta">2026-12-19 &middot; Physiology &middot; 3 min read</div>
+  <h1>Why Your Neurons Sit at &minus;70 mV</h1>
+  <p class="lede">A resting cell is not at rest. It is a battery held charged by constant work.</p>
+
+  <article>
+
+    <h2>The setup</h2>
+    <p>
+      Every cell is wrapped in a membrane that keeps two very different solutions apart.
+      Inside, potassium (K<sup>+</sup>) is high, about 140 mM. Outside, sodium (Na<sup>+</sup>)
+      is high, about 145 mM. The membrane is leaky to K<sup>+</sup> at rest and barely leaky to Na<sup>+</sup>,
+      and that asymmetry is the whole story.
+    </p>
+
+    <h2>Step 1: one ion, one voltage</h2>
+    <p>
+      Potassium leaks out down its concentration gradient. Each K<sup>+</sup> that leaves takes a positive
+      charge with it, so the inside turns negative, which pulls K<sup>+</sup> back in. Leak out, pull back:
+      the two forces balance at a specific voltage called the <b>equilibrium potential</b>.
+      The Nernst equation gives it (at body temperature, in mV):
+    </p>
+    <div class="eq">E<sub>ion</sub> = (61.5 / z) &times; log<sub>10</sub>( [ion]<sub>out</sub> / [ion]<sub>in</sub> )</div>
+    <p>
+      For K<sup>+</sup> with 4.5 mM outside and 140 mM inside, the ratio is about 0.032, its log is about
+      &minus;1.49, so E<sub>K</sub> &asymp; <b>&minus;92 mV</b>. Doing the same for Na<sup>+</sup> (145 out, 14 in)
+      gives E<sub>Na</sub> &asymp; <b>+62 mV</b>.
+    </p>
+
+    <h2>Step 2: the membrane votes</h2>
+    <p>
+      The real resting potential is not E<sub>K</sub>, because a little Na<sup>+</sup> still leaks in.
+      The membrane voltage lands between the two equilibrium potentials, weighted by how permeable the
+      membrane is to each ion. Since K<sup>+</sup> dominates at rest, the result sits close to E<sub>K</sub>:
+      around <b>&minus;70 mV</b> in a typical neuron.
+    </p>
+
+    <h2>Step 3: the pump pays the bill</h2>
+    <p>
+      Those leaks never stop, so the gradients would slowly run down. The Na<sup>+</sup>/K<sup>+</sup>-ATPase
+      fixes this by pumping 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in per ATP. It contributes a small
+      direct voltage too (the exchange is slightly uneven), but its main job is maintaining the gradients
+      that make the whole system possible. A large share of a neuron's energy budget goes into this pump.
+    </p>
+
+    <div class="takeaway">
+      <b>Takeaway:</b> resting potential is a tug-of-war between ions, and the winner is whichever the
+      membrane is most permeable to. Open the sodium channels and the voltage swings toward +62 mV.
+      That swing is the action potential.
+    </div>
+
+  </article>
+
+  <div class="end">
+    <span>Syed Albaher</span>
+    <span>albaher.space</span>
+  </div>
+
+</div>
+<script>
+  /* carry the theme back to the section page */
+  (function () {
+    var b = document.getElementById('back');
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    b.setAttribute('href', b.getAttribute('href').split('#')[0] + '#theme=' + (dark ? 'dark' : 'light'));
+  })();
+</script>
+</body>
+</html>

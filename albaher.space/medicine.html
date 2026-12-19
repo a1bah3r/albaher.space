@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicine | Syed Albaher</title>
+<meta name="description" content="Medical explainers and notes on physiology, anatomy, and clinical ideas, broken down from first principles.">
+<meta name="theme-color" content="#ecc95e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://albaher.space/medicine.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syed Albaher">
+<meta property="og:title" content="Medicine | Syed Albaher">
+<meta property="og:description" content="Medical explainers and notes on physiology, anatomy, and clinical ideas, broken down from first principles.">
+<meta property="og:url" content="https://albaher.space/medicine.html">
+<meta property="og:image" content="https://albaher.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Albaher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://albaher.space/og-image.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* apply saved theme before paint (checks URL hash first so file:// links stay synced) */
+  (function () {
+    var dark = false;
+    var m = location.hash.match(/theme=(dark|light)/);
+    if (m) {
+      dark = m[1] === 'dark';
+      try { localStorage.setItem('theme', m[1]); } catch (e) {}
+    } else {
+      try { dark = localStorage.getItem('theme') === 'dark'; } catch (e) {}
+    }
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+</script>
+<style>
+  /* ---------- HONEY BUTTER & CREAM ---------- */
+  :root {
+    --outer:       #eae5d6;
+    --paper:       #fffefb;
+    --band:        #f5de93;
+    --band-2:      #ecc95e;
+    --band-tx:     #242014;
+    --accent:      #c99612;
+    --accent-soft: rgba(201,150,18,.11);
+    --text:        #221f17;
+    --dim:         #686252;
+    --link:        #8c6600;
+    --rule:        #e2d9bf;
+    --hover:       #fbf3d6;
+    --edge:        #d1c8ae;
+    --linkhov:     #b03c1e;
+    --h2-tx:       #735300;
+    --blink-hi:    #c62828;   /* crisp vermilion red — high contrast on cream */
+    --serif:       Georgia, "Times New Roman", Times, serif;
+    --mono:        "Courier New", Courier, monospace;
+    --width:       850px;
+  }
+
+  /* ---------- NIGHT MODE ---------- */
+  :root[data-theme="dark"] {
+    --outer:       #12110d;
+    --paper:       #1c1a14;
+    --band:        #2c2614;
+    --band-2:      #211c0f;
+    --band-tx:     #f5df94;
+    --accent:      #e5bd4b;
+    --accent-soft: rgba(229,189,75,.12);
+    --text:        #e8e3d5;
+    --dim:         #9f9782;
+    --link:        #ebd073;
+    --rule:        #3f3828;
+    --hover:       #2a2519;
+    --edge:        #3f3828;
+    --linkhov:     #f28c5c;
+    --h2-tx:       #ebd073;
+    --blink-hi:    #ff6b57;   /* bright coral-red — pops cleanly on charcoal */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--outer);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.58;
+    overflow: hidden;
+    transition: background .25s ease, color .25s ease;
+  }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .18s ease; }
+  a:hover { color: var(--linkhov); }
+
+  /* ---------- THE PAGE ---------- */
+  .page {
+    width: 100%;
+    max-width: var(--width);
+    height: 100%;
+    margin: 0 auto;
+    background: var(--paper);
+    border-left: 1px solid var(--edge);
+    border-right: 1px solid var(--edge);
+    box-shadow: 0 18px 48px rgba(20,18,14,.14);
+    display: flex;
+    flex-direction: column;
+    transition: background .25s ease, border-color .25s ease;
+  }
+
+  /* ---------- HEADER (Honey + dot grid + subtle ECG/graph watermark) ---------- */
+  header {
+    position: relative;
+    background: linear-gradient(135deg, var(--band) 0%, var(--band-2) 100%);
+    color: var(--band-tx);
+    padding: 28px 32px 22px;
+    border-bottom: 3px double var(--paper);
+    overflow: hidden;
+    transition: background .25s ease, color .25s ease;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 86% 24%, rgba(255,254,251,.38) 0%, transparent 46%),
+      linear-gradient(115deg, transparent 58%, rgba(255,254,251,.18) 58.3%, transparent 59%);
+  }
+  :root[data-theme="dark"] header::before {
+    background-image:
+      radial-gradient(circle at 86% 24%, rgba(245,223,148,.14) 0%, transparent 46%),
+      linear-gradient(115deg, transparent 58%, rgba(245,223,148,.07) 58.3%, transparent 59%);
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: .12;
+  }
+  .banner-art {
+    position: absolute;
+    right: -8px;
+    bottom: -4px;
+    width: 340px;
+    height: 112px;
+    pointer-events: none;
+    color: currentColor;
+    opacity: .17;
+    z-index: 1;
+  }
+  header h1 {
+    position: relative;
+    z-index: 2;
+    font-weight: normal;
+    font-size: 44px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  header .sub {
+    position: relative;
+    z-index: 2;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .86;
+    margin-top: 7px;
+  }
+  #theme-toggle {
+    position: absolute;
+    top: 16px; right: 20px;
+    z-index: 3;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(128,128,128,.12);
+    color: var(--band-tx);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 4px 10px;
+    cursor: pointer;
+    opacity: .9;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  #theme-toggle:hover { opacity: 1; transform: translateY(-1px); }
+
+  /* ---------- TOP NAV ---------- */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--accent-soft);
+  }
+  nav a {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    padding: 9px 6px;
+    border-right: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--link);
+    transition: background .18s ease, color .18s ease;
+  }
+  nav a:last-child { border-right: none; }
+  nav a:hover { background: var(--hover); color: var(--linkhov); }
+  nav a.active { font-weight: bold; background: var(--hover); color: var(--text); }
+  nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  /* ---------- BLINK (high contrast for Honey Day & Night) ---------- */
+  .blink {
+    animation: blink-hi 0.9s steps(1, end) infinite;
+  }
+  @keyframes blink-hi {
+    50% { color: var(--blink-hi); }
+  }
+  h2.blink::before,
+  h2:has(.blink)::before {
+    animation: blink-dot 0.9s steps(1, end) infinite;
+  }
+  @keyframes blink-dot {
+    50% { background: var(--blink-hi); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blink, h2.blink::before, h2:has(.blink)::before { animation: none; }
+  }
+
+  /* ---------- BODY ---------- */
+  main {
+    flex: 1;
+    min-height: 0;
+    padding: 24px 32px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow-y: auto;
+    scrollbar-color: var(--rule) var(--paper);
+  }
+  h2 {
+    font-size: 13px;
+    font-family: var(--mono);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--h2-tx);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+  p { margin-bottom: 8px; }
+  .dim { color: var(--dim); }
+  /* ---------- ARTICLE GALLERY ---------- */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 16px 18px; min-height: 170px;
+    border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--text); text-decoration: none;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .card:hover { background: var(--hover); border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+  .card .tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--h2-tx);
+  }
+  .card .title { font-size: 20px; line-height: 1.25; }
+  .card .sum { font-size: 14px; color: var(--dim); line-height: 1.45; }
+  .card .foot {
+    margin-top: auto; font-family: var(--mono); font-size: 12px; color: var(--dim);
+    display: flex; justify-content: space-between;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 9px 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 640px) {
+    body { overflow: auto; }
+    .page { height: auto; min-height: 100%; box-shadow: none; }
+    header h1 { font-size: 34px; }
+    header, main, footer { padding-left: 18px; padding-right: 18px; }
+    nav a { flex: 1 1 33%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <button id="theme-toggle" type="button" aria-label="Toggle night mode">Night</button>
+    <svg class="banner-art" viewBox="0 0 340 112" fill="none" stroke="currentColor" aria-hidden="true">
+      <line x1="0" y1="74" x2="340" y2="74" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.5"/>
+      <line x1="0" y1="40" x2="340" y2="40" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.4"/>
+      <polyline stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"
+        points="0,74 52,74 64,68 74,74 96,74 104,84 116,24 128,94 138,74 162,74 176,62 190,74 238,74 252,58 272,74 340,74"/>
+      <circle cx="116" cy="24" r="3" fill="currentColor" stroke="none"/>
+      <circle cx="252" cy="58" r="2.5" fill="currentColor" stroke="none"/>
+      <circle cx="298" cy="36" r="18" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+      <line x1="298" y1="18" x2="298" y2="54" stroke-width="0.8" opacity="0.45"/>
+      <line x1="280" y1="36" x2="316" y2="36" stroke-width="0.8" opacity="0.45"/>
+    </svg>
+    <h1>Syed Albaher</h1>
+    <div class="sub">Medicine &middot; Machine Learning &middot; Research</div>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="medicine.html" class="active">Medicine</a>
+    <a href="ml.html">ML</a>
+    <a href="research.html">Research</a>
+    <a href="cool-stuff.html">Cool Stuff</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2><span class="blink">Medicine</span></h2>
+    </section>
+
+    <div class="gallery">
+      <a class="card" href="articles/medicine/neuron-resting-potential/index.html" target="_blank" rel="noopener">
+        <span class="tag">Physiology</span>
+        <span class="title">Why Your Neurons Sit at &minus;70 mV</span>
+        <span class="sum">A resting cell is a battery held charged by constant work. Nernst, leaks, and the pump.</span>
+        <span class="foot"><span>2026-12-19</span><span>3 min &rarr;</span></span>
+      </a>
+      <!--
+        TEMPLATE for a new card (paste above, newest first; delete the "Nothing yet" line):
+        <a class="card" href="articles/medicine/your-article-folder/index.html" target="_blank" rel="noopener">
+          <span class="tag">Physiology</span>
+          <span class="title">Article title</span>
+          <span class="sum">One-line summary.</span>
+          <span class="foot"><span>2027-01-01</span><span>5 min &rarr;</span></span>
+        </a>
+      -->
+    </div>
+
+  </main>
+
+  <footer>
+    <span>albaher.space</span>
+    <span>last updated: 19 December 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme-toggle');
+    function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+    function syncLinks() {
+      var mode = isDark() ? 'dark' : 'light';
+      document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+        var base = a.getAttribute('href').split('#')[0];
+        a.setAttribute('href', base + '#theme=' + mode);
+      });
+    }
+    function label() { btn.textContent = isDark() ? 'Day' : 'Night'; }
+    function apply(dark) {
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      var mode = dark ? 'dark' : 'light';
+      try { localStorage.setItem('theme', mode); } catch (e) {}
+      if (history.replaceState) history.replaceState(null, '', '#theme=' + mode);
+      label();
+      syncLinks();
+    }
+    btn.addEventListener('click', function () { apply(!isDark()); });
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'theme') apply(e.newValue === 'dark');
+    });
+    label();
+    syncLinks();
+  })();
+</script>
+</body>
+</html>
